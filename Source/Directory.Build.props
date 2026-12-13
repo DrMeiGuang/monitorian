@@ -1,0 +1,20 @@
+﻿<Project>
+  <PropertyGroup>
+    <LangVersion>preview</LangVersion>
+    <!-- Unpackaged (non-MSIX) local build: keep the WinRT projection resolvable from NuGet's ref folder. -->
+    <WinmdRefDir>$(UserProfile)\.nuget\packages\microsoft.windows.sdk.contracts\10.0.28000.2270\ref\netstandard2.0\</WinmdRefDir>
+    <BehaviorsDllPath>$(UserProfile)\.nuget\packages\microsoft.xaml.behaviors.wpf\1.1.161\lib\net462\Microsoft.Xaml.Behaviors.dll</BehaviorsDllPath>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(WinmdRefDir)')">
+    <Reference Include="$(WinmdRefDir)*.winmd">
+      <Private>false</Private>
+      <IsWinMDFile>true</IsWinMDFile>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup Condition="Exists('$(BehaviorsDllPath)')">
+    <Reference Include="Microsoft.Xaml.Behaviors">
+      <HintPath>$(BehaviorsDllPath)</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
